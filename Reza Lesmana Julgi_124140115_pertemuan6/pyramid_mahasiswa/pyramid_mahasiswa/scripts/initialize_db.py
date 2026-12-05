@@ -1,5 +1,6 @@
 import argparse
 import sys
+from datetime import date
 
 from pyramid.paster import bootstrap, setup_logging
 from sqlalchemy.exc import OperationalError
@@ -7,13 +8,28 @@ from sqlalchemy.exc import OperationalError
 from .. import models
 
 
-def setup_models(dbsession):
-    """
-    Add or update models / fixtures in the database.
 
-    """
-    model = models.mymodel.MyModel(name='one', value=1)
-    dbsession.add(model)
+def setup_models(dbsession):
+    """Menambahkan data awal (seeding) mahasiswa ke database"""
+
+    mahasiswa1 = models.Mahasiswa(
+        nim='12345',
+        nama='Budi Santoso',
+        jurusan='Teknik Informatika',
+        tanggal_lahir=date(2000, 5, 15),
+        alamat='Jl. Merdeka No. 123, Bandung'
+    )
+
+    mahasiswa2 = models.Mahasiswa(
+        nim='54321',
+        nama='Siti Aminah',
+        jurusan='Sistem Informasi',
+        tanggal_lahir=date(2001, 8, 22),
+        alamat='Jl. Mawar No. 45, Jakarta'
+    )
+
+    dbsession.add(mahasiswa1)
+    dbsession.add(mahasiswa2)
 
 
 def parse_args(argv):
@@ -46,3 +62,5 @@ might be caused by one of the following things:
     database server referred to by the "sqlalchemy.url" setting in
     your "development.ini" file is running.
             ''')
+if __name__ == '__main__':
+    main()
